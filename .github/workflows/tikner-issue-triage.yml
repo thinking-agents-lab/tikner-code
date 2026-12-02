@@ -1,0 +1,23 @@
+name: Tikner Issue Triage
+description: "Automatically triage GitHub issues using Tikner Code"
+
+on:
+  issues:
+    types: [opened]
+
+jobs:
+  triage-issue:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      issues: write
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Run Tikner Issue Triage
+        uses: ./.github/actions/tikner-issue-triage-action
+        with:
+          thinking_agents_lab_api_key: ${{ secrets.THINKING_AGENTS_LAB_API_KEY }}
+          github_token: ${{ secrets.GITHUB_TOKEN }}
