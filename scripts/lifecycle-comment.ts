@@ -27,7 +27,9 @@ const body = `${entry.nudge} This issue will be closed automatically if there's 
 // --
 
 if (DRY_RUN) {
-  console.log(`Would comment on #${issueNumber} for label "${label}":\n\n${body}`);
+  console.log(
+    `Would comment on #${issueNumber} for label "${label}":\n\n${body}`,
+  );
   process.exit(0);
 }
 
@@ -42,7 +44,7 @@ const response = await fetch(
       "User-Agent": "lifecycle-comment",
     },
     body: JSON.stringify({ body }),
-  }
+  },
 );
 
 if (!response.ok) {

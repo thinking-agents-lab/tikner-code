@@ -12,6 +12,7 @@ Context:
 $ARGUMENTS
 
 TOOLS:
+
 - `./scripts/gh.sh` — wrapper for `gh` CLI. Only supports these subcommands and flags:
   - `./scripts/gh.sh label list` — fetch all available labels
   - `./scripts/gh.sh label list --limit 100` — fetch with limit
