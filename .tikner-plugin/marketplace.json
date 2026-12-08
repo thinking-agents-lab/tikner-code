@@ -1,0 +1,38 @@
+{
+  "$schema": "https://json.schemastore.org/tikner-code-marketplace.json",
+  "name": "tikner-code-plugins",
+  "version": "1.0.0",
+  "description": "Thinking Agents Lab's Tikner Code plugins, installed from the tikner-plugins-official repository",
+  "owner": {
+    "name": "Thinking Agents Lab",
+    "email": "support@thinkingagentslab.com"
+  },
+  "plugins": [
+    {
+      "name": "agent-sdk-dev",
+      "description": "Development kit for working with the Tikner Agent SDK",
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/thinking-agents-lab/tikner-plugins-official.git",
+        "path": "plugins/agent-sdk-dev",
+        "ref": "main"
+      },
+      "category": "development"
+    },
+    {
+      "name": "code-review",
+      "description": "Automated code review for pull requests using multiple specialized agents with confidence-based scoring to filter false positives",
+      "author": {
+        "name": "Khalil Amdouni",
+        "email": "kamdouni@thinkingagentslab.com"
+      },
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/thinking-agents-lab/tikner-plugins-official.git",
+        "path": "plugins/code-review",
+        "ref": "main"
+      },
+      "category": "productivity"
+    }
+  ]
+}
