@@ -17,7 +17,7 @@ Still coming: running commands and tests (the `Bash` tool) and changes to applic
 
 <ol>
   <li>
-    Install it: <code>npm install -g @thinking-agents-lab-ai/tikner-code</code>
+    Install it: <code>npm install -g @thinking-agents-lab-ai/tikner-code@beta</code> (0.0.2 is in beta: without <code>@beta</code>, npm installs 0.0.1, which has no <code>tikner login</code>)
   </li>
   <li>
     Log in with your Tikner key: <code>tikner login</code>. Tikner checks the key with its proxy (<code>https://api.thinkingagentslab.com</code>) and keeps it. In CI, set <code>THINKING_AGENTS_LAB_API_KEY</code> instead.
