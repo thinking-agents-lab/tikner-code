@@ -2,31 +2,70 @@
 
 ![](https://img.shields.io/badge/Node.js-18%2B-brightgreen?style=flat-square)
 
-Tikner Code is an agentic coding tool that lives in your terminal, understands your codebase, and helps you code faster by executing routine tasks, explaining complex code, and handling git workflows - all through natural language commands.
+Tikner Code writes infrastructure from your terminal. Describe what you need, and it writes the Terraform and the CI pipeline (GitHub Actions or GitLab CI), validates them (terraform, a security scan with checkov or trivy, gitleaks for secrets), and opens the pull or merge request. It also reviews infrastructure changes, triages issues and answers questions about your repository.
 
 Some of its key capabilities include:
 
-- Edit files and fix bugs across your codebase
-- Answer questions about your code's architecture and logic
-- Execute and fix tests, lint, and other commands
-- Search through git history, resolve merge conflicts, and create commits and PRs
+- Write and change Terraform and CI pipelines from a request, with a plan you confirm first
+- Validate them: `terraform validate`, a security scan and a secret scan, before anything is written
+- Commit, push and open the pull request (GitHub) or merge request (GitLab, including a company's own), then follow its pipeline
+- Answer questions about your infrastructure's code
 
-**Learn more in the [official documentation](https://code.tikner.com/docs/en/overview)**.
+Still coming: running commands and tests (the `Bash` tool) and changes to application code. Tikner works on infrastructure files only for now.
 
 ## Get started
 
 <ol>
   <li>
-    Run the following command in your terminal: <br />
-    <code>npm install -g @thinking-agents-lab-ai/tikner-code</code>
+    Install it: <code>npm install -g @thinking-agents-lab-ai/tikner-code</code>
   </li>
   <li>
-    Navigate to your project directory and run <code>tikner</code>
+    Log in with your Tikner key: <code>tikner login</code>. Tikner checks the key with its proxy (<code>https://api.thinkingagentslab.com</code>) and keeps it. In CI, set <code>THINKING_AGENTS_LAB_API_KEY</code> instead.
   </li>
   <li>
-    Complete the one-time OAuth process with your Tikner Console account.
+    Check the installation: <code>tikner doctor</code>
+  </li>
+  <li>
+    Navigate to your repository and run <code>tikner</code>
   </li>
 </ol>
+
+## Use it
+
+```bash
+tikner                                      # a conversation about this repository
+tikner -p "a private storage account on Azure for invoices"            # one request: the plan, the files, their validation
+tikner -p "a private storage account on Azure for invoices" --write    # the same, and write the files
+tikner -p "a private storage account on Azure for invoices" --pr --watch  # write, open the pull request, follow its pipeline
+tikner validate                             # validate the Terraform already in the repository
+```
+
+**In a conversation** (`/help` lists them):
+
+| Command                    | What it does                                                                                |
+| -------------------------- | ------------------------------------------------------------------------------------------- |
+| `/diff`, `/write`, `/undo` | The changes of the last files; write them; put the files back                               |
+| `/commit`, `/push`         | Commit the files Tikner wrote, and only them, on a branch that is not the main one; push it |
+| `/pr` (`/mr`)              | Commit, push and open the pull or merge request                                             |
+| `/pipeline`                | Follow the branch's pipeline; when a job fails, why and a correction                        |
+| `/validate`, `/init`       | Validate the Terraform; write a first `TIKNER.md`                                           |
+| `/login`, `/logout`        | Change the Tikner key                                                                       |
+| `/bug`                     | Prepare a GitHub issue, filled in with your version and system (nothing is sent)            |
+
+**Other commands**
+
+| Command                                          | What it does                                                                                                 |
+| ------------------------------------------------ | ------------------------------------------------------------------------------------------------------------ |
+| `tikner login`, `tikner logout`                  | Keep or forget your Tikner key                                                                               |
+| `tikner connect github`, `tikner connect gitlab` | Check a token (its rights and the repository's access) and keep it; `tikner disconnect` forgets it           |
+| `tikner doctor`                                  | Check the installation, the model's proxy, the check tools, git, the remote and the token                    |
+| `tikner mcp add`, `add-json`, `list`, `remove`   | The MCP servers Tikner uses                                                                                  |
+| `tikner mcp serve`                               | Tikner as an MCP server, for other agents                                                                    |
+| `tikner plugin install <owner>/<repo> <plugin>`  | Install a plugin's skills, commands, agents and MCP servers ([marketplace](.tikner-plugin/marketplace.json)) |
+
+**What Tikner holds to when it publishes:** it asks before each push (except with `--pr`), never pushes to the main branch nor forces a push, commits nothing that failed validation or holds a secret, never shows the token, and never deploys: it follows the pipeline, you approve in GitHub or GitLab. Your own git does the commit: your name, your signature, your hooks.
+
+**In GitHub Actions**, use [tikner-code-action](https://github.com/thinking-agents-lab/tikner-code-action) (`@tikner` in issues and pull requests) or [tikner-code-base-action](https://github.com/thinking-agents-lab/tikner-code-base-action) (your own workflow).
 
 ### Research Preview
 
