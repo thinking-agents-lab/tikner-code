@@ -38,7 +38,7 @@ runs:
   steps:
     - name: Install Tikner Code
       shell: bash
-      run: npm install -g @thinking-agents-lab-ai/tikner-code
+      run: npm install -g @thinking-agents-lab-ai/tikner-code@beta
 
     - name: Install GitHub MCP Server
       if: inputs.install_github_mcp == 'true'

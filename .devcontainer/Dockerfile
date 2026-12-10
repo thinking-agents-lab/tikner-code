@@ -67,7 +67,7 @@ RUN sh -c "$(wget -O- https://github.com/deluan/zsh-in-docker/releases/download/
   -x
 
 # Install Tikner
-RUN npm install -g @thinking-agents-lab-ai/tikner-code
+RUN npm install -g @thinking-agents-lab-ai/tikner-code@beta
 
 # Copy and set up firewall script
 COPY init-firewall.sh /usr/local/bin/

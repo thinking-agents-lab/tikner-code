@@ -53,6 +53,9 @@ done < <(echo "$gh_ranges" | jq -r '(.web + .api + .git)[]' | aggregate -q)
 # Resolve and add other allowed domains
 for domain in \
     "registry.npmjs.org" \
+    "api.thinkingagentslab.com" \
+    "registry.terraform.io" \
+    "releases.hashicorp.com" \
     "sentry.io" \
     "statsig.com"; do
     echo "Resolving $domain..."
