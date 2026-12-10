@@ -2,6 +2,8 @@
 
 ![](https://img.shields.io/badge/Node.js-18%2B-brightgreen?style=flat-square)
 
+[npm]: https://img.shields.io/npm/v/@thinking-agents-lab-ai/tikner-code.svg?style=flat-square
+
 Tikner Code writes infrastructure from your terminal. Describe what you need, and it writes the Terraform and the CI pipeline (GitHub Actions or GitLab CI), validates them (terraform, a security scan with checkov or trivy, gitleaks for secrets), and opens the pull or merge request. It also reviews infrastructure changes, triages issues and answers questions about your repository.
 
 Some of its key capabilities include:
@@ -29,6 +31,10 @@ Still coming: running commands and tests (the `Bash` tool) and changes to applic
     Navigate to your repository and run <code>tikner</code>
   </li>
 </ol>
+
+## Plugins
+
+Thinking Agents Lab's Tikner Code plugins are developed in [tikner-plugins-official](https://github.com/thinking-agents-lab/tikner-plugins-official). See the [plugins directory](./plugins/README.md) for more about plugins.
 
 ## Use it
 
