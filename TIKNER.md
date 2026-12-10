@@ -1,3 +1,8 @@
+---
+automations:
+  triage: on_open # triage every new issue
+---
+
 # TIKNER.md
 
 ## Security hardening for GitHub Actions
