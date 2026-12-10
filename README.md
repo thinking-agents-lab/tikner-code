@@ -1,6 +1,8 @@
 # Tikner Code (Research Preview)
 
-![](https://img.shields.io/badge/Node.js-18%2B-brightgreen?style=flat-square)
+![](https://img.shields.io/badge/Node.js-18%2B-brightgreen?style=flat-square) [![npm]](https://www.npmjs.com/package/@thinking-agents-lab-ai/tikner-code)
+
+[npm]: https://img.shields.io/npm/v/@thinking-agents-lab-ai/tikner-code.svg?style=flat-square
 
 [npm]: https://img.shields.io/npm/v/@thinking-agents-lab-ai/tikner-code.svg?style=flat-square
 
