@@ -7,7 +7,7 @@
 - Added `/pipeline`: follows the branch's pipeline live; when a job fails, Tikner reads its log, says why and proposes a correction
 - Added `tikner -p "..." --pr --watch`: writes the files, opens the pull request and follows its pipeline from a script, with the request and the pipeline in the JSON result
 - Added `tikner connect github` and `tikner connect gitlab`, which check a token (its scopes and the repository's access) and keep it, and `tikner disconnect`, which forgets it
-- Added `tikner login`: checks your Tikner key with Tikner's proxy (`https://api.thinkingagentslab.com`) and keeps it; `/login` and `/logout` do the same in a conversation, and a first `tikner` starts with it. In CI, set `THINKING_AGENTS_LAB_API_KEY`
+- Added `tikner login`: checks your Tikner key and keeps it; `/login` and `/logout` do the same in a conversation, and a first `tikner` starts with it. In CI, set `THINKING_AGENTS_LAB_API_KEY`
 - Added the real cost and tokens of the run to the JSON result
 - Added clear messages for an expired, blocked or spent key
 - Changed publishing to use your own git: your name, your signature, your hooks. Tikner never pushes to the main branch, never forces a push, never commits a file it did not write, and never commits files that failed validation or hold a secret
