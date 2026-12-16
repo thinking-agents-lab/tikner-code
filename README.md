@@ -24,7 +24,7 @@ Still coming: running commands and tests (the `Bash` tool) and changes to applic
     Install it: <code>npm install -g @thinking-agents-lab-ai/tikner-code@beta</code> (0.0.2 is in beta: without <code>@beta</code>, npm installs 0.0.1, which has no <code>tikner login</code>)
   </li>
   <li>
-    Log in with your Tikner key: <code>tikner login</code>. Tikner checks the key with its proxy (<code>https://api.thinkingagentslab.com</code>) and keeps it. In CI, set <code>THINKING_AGENTS_LAB_API_KEY</code> instead.
+    Log in with your Tikner key: <code>tikner login</code>. Tikner checks the key and keeps it. In CI, set <code>THINKING_AGENTS_LAB_API_KEY</code> instead.
   </li>
   <li>
     Check the installation: <code>tikner doctor</code>
@@ -66,7 +66,7 @@ tikner validate                             # validate the Terraform already in 
 | ------------------------------------------------ | ------------------------------------------------------------------------------------------------------------ |
 | `tikner login`, `tikner logout`                  | Keep or forget your Tikner key                                                                               |
 | `tikner connect github`, `tikner connect gitlab` | Check a token (its rights and the repository's access) and keep it; `tikner disconnect` forgets it           |
-| `tikner doctor`                                  | Check the installation, the model's proxy, the check tools, git, the remote and the token                    |
+| `tikner doctor`                                  | Check the installation, the model's service, the check tools, git, the remote and the token                  |
 | `tikner mcp add`, `add-json`, `list`, `remove`   | The MCP servers Tikner uses                                                                                  |
 | `tikner mcp serve`                               | Tikner as an MCP server, for other agents                                                                    |
 | `tikner plugin install <owner>/<repo> <plugin>`  | Install a plugin's skills, commands, agents and MCP servers ([marketplace](.tikner-plugin/marketplace.json)) |
